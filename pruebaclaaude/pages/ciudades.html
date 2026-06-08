@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ciudades — Discover SV</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <style>
+    section.content { padding: 40px 0 80px; }
+    .tip-banner {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      border-left: 4px solid #2e7d32;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 30px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .tip-banner span { font-size: 1.3rem; flex-shrink: 0; }
+    .tip-banner p { font-size: 0.88rem; color: #333; line-height: 1.5; }
+    .tip-banner strong { color: #1b5e20; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 6px 14px; border-radius: 4px; font-size: 0.85rem;
+      background: white; color: #555; border: 1px solid #ccc;
+      cursor: pointer; font-family: Arial, sans-serif; transition: background 0.15s;
+    }
+    .filter-btn:hover { background: #e8f0fe; border-color: #1a73e8; color: #1a73e8; }
+    .filter-btn.active { background: #1a73e8; color: white; border-color: #1a73e8; }
+    .search-wrap { margin-bottom: 16px; }
+    .search-wrap input {
+      width: 100%; max-width: 380px; padding: 9px 16px; border-radius: 4px;
+      background: white; color: #333; border: 1px solid #ccc;
+      font-size: 0.9rem; font-family: Arial, sans-serif; outline: none;
+    }
+    .search-wrap input:focus { border-color: #1a73e8; }
+    .search-wrap input::placeholder { color: #999; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo">DISCOVER<span>SV</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="playas.html">Playas</a></li>
+        <li><a href="montanas.html">Montañas</a></li>
+        <li><a href="ciudades.html" class="active">Ciudades</a></li>
+        <li><a href="naturaleza.html">Naturaleza</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="buscar.html" class="btn-search-nav">🔍 Buscar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container" style="position:relative;z-index:2;">
+      <span class="eyebrow">🏙️ Vida Urbana</span>
+      <h1>Ciudades de <em>El Salvador</em></h1>
+      <p>Desde la bulliciosa capital hasta pueblos coloniales llenos de encanto. Las ciudades salvadoreñas combinan historia, gastronomía y modernidad.</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <div class="tip-banner">
+        <span>🍽️</span>
+        <p><strong>Tip de viaje:</strong> La gastronomía salvadoreña es el corazón de sus ciudades. Las pupusas (plato nacional), el caldo de res y los tamales son imprescindibles. Los mercados municipales son la mejor experiencia gastronómica auténtica.</p>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="🔍 Buscar ciudad o pueblo…"/>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="todos">Todas</button>
+        <button class="filter-btn" data-filter="capital">🏛️ Capital</button>
+        <button class="filter-btn" data-filter="colonial">⛪ Colonial</button>
+        <button class="filter-btn" data-filter="gastronomia">🍽️ Gastronomía</button>
+        <button class="filter-btn" data-filter="pueblo">🏘️ Pueblo</button>
+      </div>
+      <div class="dest-grid" id="cardsContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo">DISCOVER<em>SV</em></span>
+          <p>Tu guía turística digital de El Salvador.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Destinos</h4>
+          <ul>
+            <li><a href="playas.html">Playas</a></li>
+            <li><a href="montanas.html">Montañas</a></li>
+            <li><a href="ciudades.html">Ciudades</a></li>
+            <li><a href="naturaleza.html">Naturaleza</a></li>
+            <li><a href="cultura.html">Cultura</a></li>
+          </ul>
+        </div>
+        <div class="footer-links"><h4>Info</h4><ul><li><a href="../index.html">Inicio</a></li><li><a href="buscar.html">Buscar</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 Discover SV — Proyecto académico 🇸🇻</p></div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const ciudades = [
+      {
+        name: "San Salvador", emoji: "🏙️", categoria: "Ciudades", subcat: "capital",
+        bg: "linear-gradient(135deg, #2a1a0a 0%, #1a0f06 100%)",
+        desc: "La vibrante capital y corazón económico de El Salvador. Mezcla rascacielos modernos con barrios coloniales, museos de clase mundial y una gastronomía diversa.",
+        desc2: "San Salvador ofrece el Casco Histórico con la Catedral Metropolitana, el moderno Distrito El Salvador del Mundo, el Museo de Arte MARTE y el Mercado Central. La vida nocturna de la Zona Rosa es animada y segura.",
+        tags: ["Capital", "Museo", "Gastronomía", "Zona Rosa"],
+        depto: "San Salvador", dificultad: "Fácil acceso", epoca: "Todo el año", actividades: "Cultura, gastronomía, compras, museos"
+      },
+      {
+        name: "Santa Ana", emoji: "⛪", categoria: "Ciudades", subcat: "colonial",
+        bg: "linear-gradient(135deg, #1a0a2a 0%, #0f061a 100%)",
+        desc: "La segunda ciudad más importante del país. Su Teatro Nacional (1910) es considerado uno de los más bellos de Centroamérica. Centro colonial impecable.",
+        desc2: "Santa Ana tiene el parque central más hermoso del país, con su teatro neoclásico, la catedral gótica y el palacio municipal. Es un centro comercial y cafetero de importancia histórica.",
+        tags: ["Teatro Nacional", "Colonial", "Cafés", "Segunda ciudad"],
+        depto: "Santa Ana", dificultad: "Fácil", epoca: "Todo el año", actividades: "Historia, teatro, gastronomía"
+      },
+      {
+        name: "Suchitoto", emoji: "🎭", categoria: "Ciudades", subcat: "colonial",
+        bg: "linear-gradient(135deg, #3d1a0a 0%, #2a1108 100%)",
+        desc: "El pueblo colonial más fotografiado del país. Sus calles adoquinadas, casas añil y la vista al lago Suchitlán lo convierten en un destino de arte y romance.",
+        desc2: "Suchitoto tiene la mayor concentración de galerías de arte de El Salvador. Sus festivales culturales, la iglesia Santa Lucía y el CEFIT (centro artístico) la hacen capital cultural del país.",
+        tags: ["Colonial", "Arte", "Lago", "Fotografía"],
+        depto: "Cuscatlán", dificultad: "Fácil", epoca: "Todo el año (festivales: feb, ago)", actividades: "Arte, fotografía, gastronomía, kayak"
+      },
+      {
+        name: "Juayúa", emoji: "🍽️", categoria: "Ciudades", subcat: "gastronomia",
+        bg: "linear-gradient(135deg, #0a1a3d 0%, #06102a 100%)",
+        desc: "La capital gastronómica de la Ruta de las Flores. Cada fin de semana celebra el famoso Festival Gastronómico con comidas exóticas y tradicionales.",
+        desc2: "Juayúa está en las montañas de Sonsonate a 1,100 msnm con un clima fresco ideal. Sus cataratas Los Chorros y el Cristo Negro son atractivos únicos. La feria gastronómica (sáb-dom) es imperdible.",
+        tags: ["Gastronomía", "Ruta de las Flores", "Festival", "Fresco"],
+        depto: "Sonsonate", dificultad: "Fácil", epoca: "Todo el año (feria: fin de semana)", actividades: "Gastronomía, senderismo, cataratas"
+      },
+      {
+        name: "Apaneca", emoji: "☕", categoria: "Ciudades", subcat: "pueblo",
+        bg: "linear-gradient(135deg, #0a2a0a 0%, #061a06 100%)",
+        desc: "El municipio más frío de El Salvador en la Ruta de las Flores. Rodeado de cafetales y flores, con lagunas volcánicas y un ambiente de montaña encantador.",
+        desc2: "Apaneca tiene un microclima único con temperaturas de 15-20°C. Sus dos lagunas (Las Ninfas y Laguna Verde) son perfectas para kayak. El café producido aquí es de exportación.",
+        tags: ["Café premium", "Ruta Flores", "Lagunas", "Frío"],
+        depto: "Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Turismo rural, café, kayak, cuadrones"
+      },
+      {
+        name: "Concepción de Ataco", emoji: "🌺", categoria: "Ciudades", subcat: "pueblo",
+        bg: "linear-gradient(135deg, #1a0a2a 0%, #100614 100%)",
+        desc: "El pueblo más colorido de El Salvador. Sus murales gigantes en cada fachada, artesanías únicas y el ambiente bohemio lo hacen el favorito de los turistas.",
+        desc2: "Ataco es el destino más visitado de la Ruta de las Flores. El malecón artístico, el callejón de los murales y las tiendas de artesanías llenan cada calle de color. El mercado local es muy activo.",
+        tags: ["Murales", "Artesanías", "Colorido", "Ruta Flores"],
+        depto: "Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Arte callejero, compras, fotografía"
+      },
+      {
+        name: "San Miguel", emoji: "🎉", categoria: "Ciudades", subcat: "capital",
+        bg: "linear-gradient(135deg, #2a0a0a 0%, #1a0606 100%)",
+        desc: "La tercera ciudad del país y capital del oriente. Famosa por el Carnaval de San Miguel (noviembre), el más grande de Centroamérica, con más de un millón de asistentes.",
+        desc2: "San Miguel tiene una energía especial. Su carnaval transforma la ciudad por 4 días en noviembre. El Mercado de San Miguel es el más grande del oriente y el Volcán Chaparrastique la vigila desde lejos.",
+        tags: ["Carnaval", "Oriente", "Cultura", "Comercio"],
+        depto: "San Miguel", dificultad: "Fácil", epoca: "Todo el año (carnaval: nov)", actividades: "Carnaval, mercados, gastronomía"
+      },
+      {
+        name: "Ahuachapán", emoji: "🌡️", categoria: "Ciudades", subcat: "colonial",
+        bg: "linear-gradient(135deg, #1a2a0a 0%, #0f1a06 100%)",
+        desc: "Ciudad colonial cerca de la frontera con Guatemala. Famosa por los 'ausoles' (géiseres naturales) que generan energía geotérmica y crean un paisaje lunar único.",
+        desc2: "Los ausoles de Ahuachapán son grietas de la tierra que emiten vapor de agua a alta temperatura. Son la base de la planta geotérmica que genera el 25% de la energía eléctrica del país.",
+        tags: ["Ausoles", "Geotérmica", "Colonial", "Frontera"],
+        depto: "Ahuachapán", dificultad: "Fácil", epoca: "Todo el año", actividades: "Turismo geotérmico, colonial, naturaleza"
+      }
+    ];
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    setupFilter(ciudades, 'cardsContainer', 'searchInput', filterBtns);
+  </script>
+</body>
+</html>
